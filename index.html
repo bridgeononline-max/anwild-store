@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANWILD — Wear Your Wild</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: quiet, nocturnal, confident — a walk into the forest at dusk.
+   IDEA: the store behaves like a trail map through a night forest; each design is a creature you meet.
+   PICTURE: layered pine ridges in drifting mist, fireflies, the Wolf tee standing in the clearing.
+   COLOUR and TYPE: forest night #0e1a13, moss panels #17291e, mist ink #e7ecdf, lichen accent #c7d38a; Big Shoulders Display + Manrope.
+   LAYOUT: full-bleed forest hero, trust strip, shop grid, AI try-on studio, story band, footer; cart as a side drawer. */
+:root{color-scheme:dark;--bg:#0e1a13;--bg2:#122118;--panel:#17291e;--panel2:#1d3325;--line:#2c4635;--ink:#e7ecdf;--mut:#a3b4a4;--acc:#c7d38a;--acc2:#8fb07a;--danger:#e09a8a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(34px,4.4vw,52px)}h3{font-size:26px}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(40px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:#14200f;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:rgba(10,20,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid rgba(199,211,138,.12)}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Big Shoulders Display";letter-spacing:.06em;text-decoration:none}
+.logo svg{width:34px;height:24px}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-weight:600}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.tools{display:flex;gap:4px}
+.tbtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center}
+.tbtn:hover{background:rgba(255,255,255,.06)}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#14200f;font-size:11px;font-weight:800;display:grid;place-items:center}
+.badge[data-n="0"]{display:none}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,780px);display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.hero>svg.forest{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero .tee{position:absolute;right:max(6vw,16px);bottom:9%;width:min(34vw,400px);z-index:-1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:sway 7s ease-in-out infinite}
+.hero .copy{padding:0 max(5vw,16px) clamp(40px,8vh,90px);max-width:720px}
+.hero h1{font-size:clamp(56px,9vw,124px);font-weight:900;line-height:.92}
+.hero p{font-size:18px;max-width:440px;color:#d6dfcf;margin:18px 0 26px}
+.ff{animation:glow 4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.ff,.hero .tee{animation:none}html{scroll-behavior:auto}}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:22px max(5vw,16px);background:var(--bg2);border-block:1px solid var(--line)}
+.trust div{display:flex;gap:12px;align-items:center}
+.trust b{display:block;font-size:15px}.trust span{font-size:13px;color:var(--mut)}
+
+/* shop */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:#14200f;border-color:var(--ink)}
+.field{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+.bar .field[type=search]{flex:1 1 200px;max-width:320px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{position:relative;border-radius:18px;background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc2)}
+.card .shot{display:block;width:100%;border:0;padding:18px 18px 6px;background:radial-gradient(circle at 50% 40%,#2a4632,#17291e 70%)}
+.card .shot svg{width:100%;height:auto;display:block}
+.card .meta{display:flex;justify-content:space-between;align-items:start;gap:8px;padding:12px 16px 16px}
+.card h3{font-size:22px}
+.card .trait{font-size:13px;color:var(--mut)}
+.price{font-weight:700;white-space:nowrap}
+.heart{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;flex:none}
+.heart[aria-pressed=true] svg{fill:var(--danger);stroke:var(--danger)}
+.tag{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:var(--acc);color:#14200f;font-size:12px;font-weight:800}
+.empty{padding:40px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mut)}
+
+/* try-on */
+.studio{background:linear-gradient(180deg,var(--bg) 0%,#0b150f 100%);border-top:1px solid var(--line)}
+.tryon{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0a120d;aspect-ratio:4/3}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage video{display:none}
+.live{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.live i{width:8px;height:8px;border-radius:50%;background:#7a8a7b}
+.live.on i{background:#e0605a;box-shadow:0 0 0 4px rgba(224,96,90,.25)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.pick{border:2px solid transparent;border-radius:14px;background:var(--panel2);padding:6px}
+.pick svg{width:100%;height:auto;display:block}
+.pick[aria-pressed=true]{border-color:var(--acc)}
+.pick span{display:block;font-size:12px;font-weight:700;text-align:center}
+label.rng{display:grid;gap:4px;font-size:13px;color:var(--mut);margin-top:12px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.status{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(199,211,138,.08);font-size:14px;min-height:48px}
+.looks{display:flex;gap:10px;overflow-x:auto;margin-top:16px;scroll-snap-type:x mandatory}
+.looks figure{margin:0;flex:none;width:140px;scroll-snap-align:start}
+.looks img{width:100%;border-radius:10px;display:block;border:1px solid var(--line)}
+.looks a{font-size:12px;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.steps div{padding:16px;border-left:2px solid var(--acc2);background:rgba(255,255,255,.02);border-radius:0 12px 12px 0}
+.steps b{display:block;margin-bottom:4px}
+.fileb{position:relative;overflow:hidden}
+.hint{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--line);font-size:14px;color:#d6dfcf}
+.hint .ico{flex:none;color:var(--acc)}
+.toggles{display:grid;gap:4px;margin-top:12px}
+.toggles label{display:flex;gap:10px;align-items:center;min-height:36px;font-size:14px}
+.toggles input{width:18px;height:18px;accent-color:var(--acc)}
+.chipL{position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);font-size:12px;font-weight:700;color:var(--acc)}
+.chipL:empty{display:none}
+.namecard{position:absolute;left:14px;bottom:14px;padding:8px 14px;border-radius:12px;background:rgba(8,16,11,.7);backdrop-filter:blur(6px)}
+.namecard b{font:800 20px "Big Shoulders Display";display:block}
+.namecard span{font-size:12px;color:var(--mut)}
+.fileb input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* story */
+.story{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.story .big{font-size:clamp(44px,6vw,84px);font-weight:900}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.pillars div{padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.pillars b{font:800 22px "Big Shoulders Display";display:block}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:34px;counter-reset:s}
+.road div{position:relative;padding:28px 12px 0 0;border-top:2px solid var(--line)}
+.road div::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc2)}
+.road div:first-child::before{background:var(--acc);border-color:var(--acc)}
+.road b{display:block}.road span{font-size:13px;color:var(--mut)}
+
+/* footer */
+footer{background:#08110b;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.6fr;gap:28px}
+footer h4{margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer ul a{text-decoration:none;color:var(--mut)}
+.news{display:flex;gap:8px;margin-top:10px}
+.news .field{flex:1}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(3,8,5,.66);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:50;background:var(--bg2);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dhead{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;flex:1}
+.tab{min-height:40px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--mut);font-weight:700}
+.tab[aria-selected=true]{background:var(--panel2);color:var(--ink)}
+.dbody{flex:1;overflow:auto;padding:16px}
+.dfoot{padding:16px;border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .th{border-radius:10px;background:var(--panel2);padding:4px}
+.line .th svg{width:100%;height:auto;display:block}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:36px;height:36px;border:0;background:transparent;font-size:18px}
+.qty span{min-width:22px;text-align:center}
+.rm{border:0;background:none;color:var(--mut);text-decoration:underline;font-size:13px;min-height:36px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.sum .t{font-weight:800;font-size:18px;padding-top:8px;border-top:1px solid var(--line)}
+.coupon{display:flex;gap:8px;margin:12px 0}
+.coupon .field{flex:1}
+
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;pointer-events:none}
+.modal .box{pointer-events:auto;width:min(1040px,100%);max-height:92vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:24px;opacity:0;transform:translateY(20px);transition:.25s;position:relative}
+.modal.open .box{opacity:1;transform:none}
+.modal:not(.open){visibility:hidden}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);z-index:2;display:grid;place-items:center}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pd .vis{background:radial-gradient(circle at 50% 40%,#2c4a35,#132219 75%);padding:36px;display:grid;place-items:center}
+.pd .vis svg{width:100%;max-width:440px;height:auto}
+.pd .info{padding:32px 28px}
+.pd h2{font-size:44px}
+.words{color:var(--acc);font-weight:600;font-size:14px;margin:6px 0 12px}
+.opt{margin-top:18px}
+.opt>b{display:block;font-size:14px;margin-bottom:8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{min-width:48px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:#14200f;border-color:var(--ink)}
+.acts{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:22px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--mut)}
+details[open] summary::after{content:"–"}
+details p,details ul{margin:0 0 14px;color:#cfd8c8;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:12px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:10px;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-size:15px}
+.pay input{accent-color:var(--acc);width:18px;height:18px}
+.err{color:var(--danger);font-size:13px;min-height:18px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);z-index:80;background:var(--acc);color:#14200f;font-weight:700;padding:12px 20px;border-radius:999px;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.show{transform:translate(-50%,0)}
+.order{padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+
+@media(max-width:900px){
+ .tryon,.story,.pd{grid-template-columns:minmax(0,1fr)}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .trust{grid-template-columns:1fr 1fr}
+ .road{grid-template-columns:1fr}
+ .road div{border-top:0;border-left:2px solid var(--line);padding:0 0 18px 22px}
+ .road div::before{top:2px;left:-8px}
+ .links a{padding:8px}
+}
+@media(max-width:600px){
+ .links{display:none}.tools{margin-left:auto}
+ .hero{min-height:780px;align-items:end}
+ .hero .tee{width:56vw;right:22vw;top:40px;bottom:auto;animation:none}
+ .steps,.pillars{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .card .meta{flex-direction:column}.card h3{font-size:19px}
+ .heart{position:absolute;top:8px;right:8px;background:rgba(14,26,19,.7)}
+ .two{grid-template-columns:1fr}
+ .pd .info{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="ANWILD home"><svg viewBox="0 0 34 24"><path d="M1 23 12 5l5 8 4-6 12 16Z" fill="none" stroke="#e7ecdf" stroke-width="2.4" stroke-linejoin="round"/><path d="m12 5 5 18" stroke="#c7d38a" stroke-width="2.4"/></svg>ANWILD</a>
+  <nav class="links" aria-label="Main">
+    <a href="#shop">Shop</a><a href="#tryon">AI Try-On</a><a href="#story">Our Story</a><a href="#journal">Journal</a>
+  </nav>
+  <div class="tools">
+    <button class="tbtn" id="openWish" aria-label="Wishlist"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-3 4.6 4.6 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></svg><span class="badge" id="wishN" data-n="0">0</span></button>
+    <button class="tbtn" id="openOrders" aria-label="My orders"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5"/></svg></button>
+    <button class="tbtn" id="openCart" aria-label="Cart"><svg class="ico" viewBox="0 0 24 24"><path d="M3 4h2.4l2.2 11h11l2-8H6.5"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge" id="cartN" data-n="0">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Born wild. Made human.">
+  <svg class="forest" id="forest" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="tee" id="heroTee" aria-hidden="true"></div>
+  <div class="copy">
+    <h1>Born wild.<br>Made human.</h1>
+    <p>Wildlife-inspired T-shirts where every animal carries a human quality — and every design comes with its story.</p>
+    <div class="row"><a class="btn" href="#shop">Explore the collection</a><a class="btn ghost" href="#tryon">Try it on with your camera</a></div>
+  </div>
+</section>
+
+<div class="trust">
+  <div><svg class="ico" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><p style="margin:0"><b>Free shipping</b><span>On orders of ₹999 and above</span></p></div>
+  <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><p style="margin:0"><b>Combed cotton</b><span>Regular and heavyweight oversized</span></p></div>
+  <div><svg class="ico" viewBox="0 0 24 24"><path d="M4 9h12a4 4 0 0 1 0 8H9"/><path d="m7 5-3 4 3 4"/></svg><p style="margin:0"><b>Easy returns</b><span>Within 7 days of delivery</span></p></div>
+  <div><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg><p style="margin:0"><b>AI try-on</b><span>See it on you before you buy</span></p></div>
+</div>
+
+<section class="band" id="shop">
+ <div class="wrap">
+  <div class="head">
+    <div><h2>The first collection</h2><p class="mut" style="margin:6px 0 0">Six creatures. Six human qualities. Wear the one that's yours.</p></div>
+  </div>
+  <div class="bar">
+    <div class="row" id="filters" role="group" aria-label="Filter by animal"></div>
+    <input class="field" type="search" id="q" placeholder="Search designs" aria-label="Search designs">
+    <select class="field" id="sort" aria-label="Sort"><option value="feat">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name A–Z</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band studio" id="tryon">
+ <div class="wrap">
+  <div class="head"><div><h2>Try it on, live</h2><p class="mut" style="margin:6px 0 0;max-width:620px">Turn on your camera and on-device AI reads 33 body points and your outline. The shirt’s sleeves follow your arms, the fabric picks up your room’s light, and a raised hand switches designs.</p></div></div>
+  <div class="tryon">
+    <div>
+      <div class="stage">
+        <video id="tvid" playsinline muted></video>
+        <canvas id="tcv" width="960" height="720" aria-label="Try-on preview"></canvas>
+        <div class="live" id="liveTag"><i></i><span>Preview</span></div>
+        <div class="chipL" id="aiChip"></div>
+        <div class="namecard"><b id="ncName">The Wolf</b><span id="ncTrait">Independent Spirit</span></div>
+      </div>
+      <div class="steps">
+        <div><b>Step back</b><span class="small mut">Keep your shoulders and hips in frame, about 1.5 m from the camera.</span></div>
+        <div><b>Good light</b><span class="small mut">Face a window or lamp. Plain backgrounds track best.</span></div>
+        <div><b>Private</b><span class="small mut">Video is processed on your device and is never uploaded.</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="row">
+        <button class="btn" id="camBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Start camera</span></button>
+        <label class="btn ghost fileb">Upload a photo<input type="file" id="tfile" accept="image/*"></label>
+      </div>
+      <p class="status" id="tstat" aria-live="polite">Pick a design, then start your camera or upload a photo of yourself facing forward.</p>
+      <div class="picks" id="picks" role="group" aria-label="Choose a design"></div>
+      <div class="hint" id="gestHint"><svg class="ico" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1V4.5a1.5 1.5 0 0 1 3 0V12m0-1V6.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3 14.5a1.5 1.5 0 0 1 2.4-1.8L8 15"/></svg><span>On camera, <b>raise your right hand</b> for the next design and your <b>left hand</b> for the previous one.</span></div>
+      <label class="rng">Fit size<input type="range" id="tsize" min="80" max="130" value="100"></label>
+      <label class="rng">Tilt<input type="range" id="trot" min="-30" max="30" value="0"></label>
+      <div class="toggles">
+        <label><input type="checkbox" id="optMask" checked> Shape to my body</label>
+        <label><input type="checkbox" id="optLight" checked> Match room lighting</label>
+        <label><input type="checkbox" id="optSkel"> Show AI tracking points</label>
+      </div>
+      <label class="rng">Your height in cm (optional, for a size hint)<input class="field" type="number" id="theight" min="120" max="220" inputmode="numeric" placeholder="e.g. 172"></label>
+      <p class="small" id="sizeHint" style="margin:8px 0 0;color:var(--acc)"></p>
+      <div class="row" style="margin-top:16px">
+        <button class="btn ghost" id="snapBtn">Snap this look</button>
+        <button class="btn" id="tryAdd">Add to cart</button>
+      </div>
+      <div class="looks" id="looks"></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="story">
+ <div class="wrap story">
+  <div>
+    <p class="mut" style="margin:0 0 8px;font-weight:600">Brand philosophy</p>
+    <h2 class="big">The wild,<br>in everyday fashion.</h2>
+    <p style="font-size:17px;max-width:560px;margin-top:18px">We may live in cities and follow modern lifestyles, but the instinct, curiosity, strength and freedom within us stay connected to the natural world. ANWILD doesn't simply put animal graphics on clothing — we distil each creature into an identity you can wear.</p>
+    <p style="font-size:17px;max-width:560px">Nature meets minimalism: organic shapes, animal silhouettes, topographic lines and bold type. Clean, recognisable, made to be lived in.</p>
+  </div>
+  <div>
+    <div class="pillars">
+      <div><b>Identity</b><span class="small mut">A design with a story.</span></div>
+      <div><b>Quality</b><span class="small mut">Made to be lived in.</span></div>
+      <div><b>Connection</b><span class="small mut">Humans and the wild.</span></div>
+    </div>
+    <div class="road" id="journal">
+      <div><b>T-shirts</b><span>Now — the first collection</span></div>
+      <div><b>Apparel</b><span>Hoodies, sweatshirts, long sleeves</span></div>
+      <div><b>Accessories</b><span>Caps, bags, lifestyle</span></div>
+      <div><b>Fashion house</b><span>A complete nature-inspired label</span></div>
+      <div><b>Global</b><span>The wild, worldwide</span></div>
+    </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top"><svg viewBox="0 0 34 24"><path d="M1 23 12 5l5 8 4-6 12 16Z" fill="none" stroke="#e7ecdf" stroke-width="2.4" stroke-linejoin="round"/><path d="m12 5 5 18" stroke="#c7d38a" stroke-width="2.4"/></svg>ANWILD</a><p class="mut small" style="margin-top:10px">Wildlife-inspired fashion. Individual identity. Original stories.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="#shop">All designs</a></li><li><a href="#tryon">AI Try-On</a></li><li><a href="#" data-open="cart">Cart</a></li><li><a href="#" data-open="orders">My orders</a></li></ul></div>
+    <div><h4>Customer care</h4><ul><li><a href="#" data-pd="wolf">Size guide</a></li><li><a href="#" data-pd="wolf">Shipping</a></li><li><a href="#" data-pd="wolf">Returns</a></li></ul></div>
+    <div><h4>Join the pack</h4><p class="mut small" style="margin:0">New creatures, drops and behind-the-design stories.</p>
+      <form class="news" id="news"><input class="field" type="email" required placeholder="Your email" aria-label="Email"><button class="btn">Join</button></form></div>
+  </div>
+  <div class="legal"><span>© 2026 ANWILD. All rights reserved.</span><span>Demo storefront — payments are simulated.</span></div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Bag">
+  <div class="dhead">
+    <div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="cart">Cart</button><button class="tab" role="tab" data-tab="wish">Wishlist</button><button class="tab" role="tab" data-tab="orders">My orders</button></div>
+    <button class="tbtn" id="closeDrawer" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot" id="dfoot"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Product"><div class="box"><button class="x" id="closeModal" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('anwild_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('anwild_'+k,JSON.stringify(v))}catch(e){}}};
+
+const PRODUCTS=[
+ {id:'wolf',name:'The Wolf',trait:'Independent Spirit',words:'Loyalty · Instinct · Freedom',tee:'#151615',ink:'#e9e6dc',acc:'#a9b6bb',
+  story:'The wolf runs with the pack but never loses itself in it. This design is for people who choose their own path, stay loyal to the few who matter and lead quietly. The geometric head is cut from straight facets: instinct made into structure.'},
+ {id:'tiger',name:'The Tiger',trait:'Silent Strength',words:'Strength · Confidence · Presence',tee:'#e9e0c9',ink:'#2a1d12',acc:'#c8692a',
+  story:'A tiger never announces itself. Its strength is in its stillness. The stripes are drawn as a few bold marks, a reminder that real confidence doesn’t need to be loud.'},
+ {id:'eagle',name:'The Eagle',trait:'Beyond Limits',words:'Vision · Freedom · Power',tee:'#1b2537',ink:'#eef0f2',acc:'#9fb0c6',
+  story:'The eagle sees the whole valley from above and picks its moment. This design is for the ambitious, the ones who look further than everyone else. Drawn in profile with a single sharp eye, facing forward.'},
+ {id:'snake',name:'The Snake',trait:'Transformation',words:'Adaptation · Mystery · Evolution',tee:'#4b5131',ink:'#dccca2',acc:'#26261a',
+  story:'Every year the snake sheds its skin and leaves the old version behind. One continuous line coils into an S, for anyone in the middle of becoming someone new.'},
+ {id:'butterfly',name:'The Butterfly',trait:'Evolution',words:'Growth · Transformation · New beginnings',tee:'#f1eee6',ink:'#1e1e1c',acc:'#d7a9b8',
+  story:'Before it flies, the butterfly dissolves completely and rebuilds itself. Delicate wings over a strong centre line, for new beginnings and the courage they take.'},
+ {id:'panther',name:'The Panther',trait:'Shadow Edition',words:'Focus · Patience · Instinct',tee:'#2a2b2a',ink:'#d6d8d0',acc:'#8fc79b',limited:true,
+  story:'The panther moves unseen and strikes with total focus. A limited run in charcoal, with green eyes catching the light in the dark.'}
+];
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const priceOf=(p,fit)=>p.limited?1299:(fit==='Oversized'?1199:999);
+const SIZES=['S','M','L','XL','XXL'];
+
+function art(p){
+ const kk=`stroke="${p.ink}" fill="none" stroke-linecap="round" stroke-linejoin="round"`, a=p.acc, i=p.ink;
+ const topo=[96,112,128].map((r,n)=>`<ellipse cx="0" cy="6" rx="${r}" ry="${r*.9}" stroke="${i}" stroke-width="1.4" fill="none" opacity="${.22-n*.05}"/>`).join('');
+ const A={
+  wolf:`<path ${kk} stroke-width="5" d="M-62-78L-34-30L34-30L62-78L58-12L74 22L38 42L16 78L0 88L-16 78L-38 42L-74 22L-58-12Z"/><path ${kk} stroke-width="2.5" d="M-62-78L-20 0L0 88M62-78L20 0L0 88M-34-30L0-6L34-30M-74 22L-20 0M74 22L20 0M-38 42L0 52L38 42"/><path d="M-32 6L-12 12L-28 18Z" fill="${a}"/><path d="M32 6L12 12L28 18Z" fill="${a}"/><path d="M-10 66L10 66L0 78Z" fill="${i}"/>`,
+  tiger:`<circle cx="-54" cy="-56" r="17" ${kk} stroke-width="5"/><circle cx="54" cy="-56" r="17" ${kk} stroke-width="5"/><path ${kk} stroke-width="5" d="M0-70C55-70 82-30 80 10C78 52 40 82 0 84C-40 82-78 52-80 10C-82-30-55-70 0-70Z"/><path stroke="${a}" stroke-width="7" stroke-linecap="round" d="M0-64L0-40M-18-60L-11-42M18-60L11-42M-78 0L-52 6M-76 24L-50 24M78 0L52 6M76 24L50 24"/><path d="M-42-6Q-27-20-12-6Q-27 2-42-6Z" fill="${i}"/><path d="M42-6Q27-20 12-6Q27 2 42-6Z" fill="${i}"/><path d="M-12 26L12 26L0 40Z" fill="${i}"/><path ${kk} stroke-width="3.5" d="M0 40V50M0 50Q-14 60-24 52M0 50Q14 60 24 52"/>`,
+  eagle:`<path ${kk} stroke-width="5" d="M-70 86C-72 30-64-20-36-50C-10-76 30-74 52-56C72-40 86-22 84 4C82 20 74 28 66 30C68 18 64 10 56 8L40 10C34 30 20 52 4 86"/><path ${kk} stroke-width="3" d="M52-56C46-36 46-18 56 8M-50 44L-20 32M-56 64L-24 54M-42 14L-12 6"/><circle cx="22" cy="-30" r="7" fill="${a}"/><path ${kk} stroke-width="3.5" d="M4-42L40-42"/>`,
+  snake:`<path stroke="${i}" stroke-width="15" fill="none" stroke-linecap="round" d="M-46 82C-100 50-40 8 0 20C60 36 74-20 30-36C-6-48-46-38-38-62"/><path stroke="${a}" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 11" d="M-46 82C-100 50-40 8 0 20C60 36 74-20 30-36C-6-48-46-38-38-62"/><ellipse cx="-38" cy="-72" rx="16" ry="12" fill="${i}"/><circle cx="-33" cy="-75" r="3" fill="${a}"/><path stroke="${i}" stroke-width="2.5" fill="none" stroke-linecap="round" d="M-38-84V-96M-38-96L-44-102M-38-96L-32-102"/>`,
+  butterfly:[1,-1].map(s=>`<g transform="scale(${s},1)"><path ${kk} stroke-width="4" d="M0-10C-30-82-98-80-88-30C-82 0-40 6 0 0Z"/><path ${kk} stroke-width="4" d="M0 4C-50 10-78 40-56 70C-36 92-10 60 0 14Z"/><circle cx="-56" cy="-38" r="9" fill="${a}"/><circle cx="-44" cy="46" r="6" fill="${a}"/><path ${kk} stroke-width="2" d="M-14-6C-40-30-60-44-76-40M-10 12C-30 30-42 48-46 62"/><path ${kk} stroke-width="3" d="M0-30C-6-50-16-60-26-62"/></g>`).join('')+`<path stroke="${i}" stroke-width="7" stroke-linecap="round" d="M0-28V58"/>`,
+  panther:`<path ${kk} stroke-width="5" d="M-58-40C-66-76-36-82-24-56M58-40C66-76 36-82 24-56"/><path ${kk} stroke-width="5" d="M0-62C50-62 78-30 76 8C74 50 40 80 0 84C-40 80-74 50-76 8C-78-30-50-62 0-62Z"/><path d="M-46 0Q-29-15-12 0Q-29 9-46 0Z" fill="${a}"/><path d="M46 0Q29-15 12 0Q29 9 46 0Z" fill="${a}"/><path d="M-12 34L12 34L0 46Z" fill="${i}"/><path ${kk} stroke-width="2" d="M-20 50L-62 44M-20 56L-60 62M20 50L62 44M20 56L60 62"/>`
+ };
+ return topo+A[p.id];
+}
+let gid=0;
+function shirt(p,opt={}){
+ const g='g'+(gid++), sz=opt.w?`width="${opt.w}" height="${opt.w*1.1}"`:'';
+ const body='M150 30C170 52 230 52 250 30L330 58L392 140L338 178L318 152L318 418C240 428 160 428 82 418L82 152L62 178L8 140L70 58Z';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" ${sz} role="img" aria-label="${esc(p.name)} T-shirt"><defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><linearGradient id="${g}v" y1="0" y2="1" x1="0" x2="0"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><path d="${body}" fill="${p.tee}"/><path d="${body}" fill="url(#${g})"/><path d="${body}" fill="url(#${g}v)"/><path d="M150 30C168 62 232 62 250 30" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="9"/><path d="M82 152V230M318 152V230" stroke="#000" stroke-opacity=".12" stroke-width="2"/><g transform="translate(200 222) scale(.74)">${art(p)}</g></svg>`;
+}
+
+/* forest hero */
+(function(){
+ let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ const pine=(x,b,h,c)=>{let s='';for(let t=0;t<4;t++){const y=b-h*.2*t,w=h*.3*(1-t*.18);s+=`M${(x-w).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y-h*.42).toFixed(1)}L${(x+w).toFixed(1)} ${y.toFixed(1)}Z`}return s+`M${(x-h*.03).toFixed(1)} ${b}h${(h*.06).toFixed(1)}v60h-${(h*.06).toFixed(1)}Z`;};
+ const cols=['#2a4a36','#1d3828','#13281b','#0b1710'];
+ let svg=`<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#08130d"/><stop offset=".6" stop-color="#1b3526"/><stop offset="1" stop-color="#2f4f3a"/></linearGradient><linearGradient id="fog" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9cdb4" stop-opacity="0"/><stop offset="1" stop-color="#b9cdb4" stop-opacity=".28"/></linearGradient><radialGradient id="moon"><stop offset="0" stop-color="#eef2df" stop-opacity=".9"/><stop offset=".3" stop-color="#d9e3c4" stop-opacity=".25"/><stop offset="1" stop-color="#d9e3c4" stop-opacity="0"/></radialGradient><linearGradient id="beam" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e8f0d0" stop-opacity=".14"/><stop offset="1" stop-color="#e8f0d0" stop-opacity="0"/></linearGradient></defs><rect width="1440" height="760" fill="url(#sky)"/><circle cx="1060" cy="170" r="260" fill="url(#moon)"/><circle cx="1060" cy="170" r="44" fill="#e9eedb"/><path d="M0 470L180 330L300 400L470 260L640 390L800 300L980 420L1140 280L1300 380L1440 320V760H0Z" fill="#203b2b" opacity=".75"/><path d="M960 200L1240 200L1330 760L880 760Z" fill="url(#beam)"/>`;
+ cols.forEach((c,L)=>{const base=470+L*80,n=30-L*4;let d='';for(let j=0;j<n;j++){const x=j*(1440/(n-1))+(r()-.5)*40,h=130+L*70+r()*90;if(L===3&&x>820&&x<1300)continue;d+=pine(x,base+r()*20,h,c)}svg+=`<path d="${d}" fill="${c}"/><rect y="${base-120}" width="1440" height="${140}" fill="url(#fog)"/>`});
+ svg+=`<rect y="700" width="1440" height="60" fill="#0b1710"/>`;
+ for(let f=0;f<26;f++)svg+=`<circle class="ff" cx="${(r()*1440).toFixed(0)}" cy="${(380+r()*330).toFixed(0)}" r="${(1.5+r()*2).toFixed(1)}" fill="#e3efa2" style="animation-delay:${(r()*4).toFixed(2)}s"/>`;
+ $('#forest').innerHTML=svg;
+ $('#heroTee').innerHTML=shirt(P('wolf'));
+})();
+
+/* state */
+let cart=store.get('cart',[]),wish=store.get('wish',[]),orders=store.get('orders',[]),coupon=null;
+let filter='All',query='',sort='feat';
+
+/* shop */
+$('#filters').innerHTML=['All',...PRODUCTS.map(p=>p.name.replace('The ',''))].map(f=>`<button class="chip" aria-pressed="${f==='All'}" data-f="${f}">${f}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;$$('#filters .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderGrid()});
+$('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderGrid()});
+$('#sort').addEventListener('change',e=>{sort=e.target.value;renderGrid()});
+const heart='<svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-3 4.6 4.6 0 0 1 9 3c-2 4.6-9 9-9 9Z"/></svg>';
+function renderGrid(){
+ let list=PRODUCTS.filter(p=>(filter==='All'||p.name.includes(filter))&&(!query||(p.name+p.trait+p.words).toLowerCase().includes(query)));
+ if(sort==='lo')list.sort((a,b)=>priceOf(a)-priceOf(b));if(sort==='hi')list.sort((a,b)=>priceOf(b)-priceOf(a));if(sort==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
+ $('#grid').innerHTML=list.length?list.map(p=>`<article class="card">${p.limited?'<span class="tag">Limited</span>':''}<button class="shot" data-pd="${p.id}" aria-label="View ${p.name}">${shirt(p)}</button><div class="meta"><div><h3>${p.name}</h3><div class="trait">${p.trait}</div><div class="price">${p.limited?inr(1299):'From '+inr(999)}</div></div><button class="heart" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Save ${p.name} to wishlist">${heart}</button></div></article>`).join(''):'<div class="empty">No designs match that search. Try “wolf” or clear the filter.</div>';
+}
+
+/* product modal */
+let cur={id:'wolf',fit:'Oversized',size:'M',qty:1};
+function openPD(id){
+ cur={id,fit:P(id).limited?'Oversized':'Oversized',size:'M',qty:1};renderPD();$('#modal').classList.add('open');$('#scrim').classList.add('open');setTimeout(()=>$('#closeModal').focus(),50);
+}
+function renderPD(){
+ const p=P(cur.id),pr=priceOf(p,cur.fit);
+ $('#mbody').innerHTML=`<div class="pd"><div class="vis">${shirt(p)}</div><div class="info"><h2>${p.name}</h2><div style="font-weight:600;font-size:18px">${p.trait}</div><div class="words">${p.words}</div><div style="font-size:28px;font-weight:800">${inr(pr)}</div><p class="small mut" style="margin:2px 0 0">Inclusive of all taxes · Free shipping</p>
+ <div class="opt"><b>Fit</b><div class="seg" data-k="fit">${['Regular','Oversized'].map(f=>`<button aria-pressed="${cur.fit===f}" data-v="${f}" ${p.limited&&f==='Regular'?'disabled':''}>${f}${p.limited?'':' · '+inr(f==='Oversized'?1199:999)}</button>`).join('')}</div></div>
+ <div class="opt"><b>Size</b><div class="seg" data-k="size">${SIZES.map(s=>`<button aria-pressed="${cur.size===s}" data-v="${s}">${s}</button>`).join('')}</div></div>
+ <div class="acts"><button class="btn" id="pdAdd">Add to cart</button><button class="heart" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="Save to wishlist">${heart}</button><button class="btn ghost" id="pdTry" style="grid-column:1/-1">Try it on with your camera</button></div>
+ <div style="margin-top:22px"><details open><summary>The story behind the design</summary><p>${p.story}</p></details>
+ <details><summary>Fabric and care</summary><ul><li>Regular fit: 180–200 GSM, 100% combed cotton</li><li>Oversized fit: 220–260 GSM heavyweight cotton, dropped shoulders</li><li>Wash cold, inside out. Do not iron on the print.</li></ul></details>
+ <details><summary>Size guide</summary><table><thead><tr><th>Size (in)</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody><tr><td>Regular chest</td><td>38</td><td>40</td><td>42</td><td>44</td><td>46</td></tr><tr><td>Oversized chest</td><td>42</td><td>44</td><td>46</td><td>48</td><td>50</td></tr><tr><td>Length</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td></tr></tbody></table><p class="small">Sample measurements — replace with your final approved spec sheet.</p></details>
+ <details><summary>Shipping and returns</summary><p>Ships across India. Free shipping on orders of ₹999 and above. Easy returns or exchanges within 7 days of delivery on unworn items with tags.</p></details></div></div></div>`;
+}
+$('#mbody').addEventListener('click',e=>{
+ const b=e.target.closest('.seg button');if(b&&!b.disabled){cur[b.parentElement.dataset.k]=b.dataset.v;renderPD();return}
+ if(e.target.closest('#pdAdd')){addToCart(cur.id,cur.fit,cur.size,1);closeAll();return}
+ if(e.target.closest('#pdTry')){closeAll();selectTry(cur.id);location.hash='';$('#tryon').scrollIntoView()}
+});
+
+/* cart */
+function save(){store.set('cart',cart);store.set('wish',wish);store.set('orders',orders);$('#cartN').textContent=$('#cartN').dataset.n=cart.reduce((s,c)=>s+c.qty,0);$('#wishN').textContent=$('#wishN').dataset.n=wish.length}
+function addToCart(id,fit,size,qty){const p=P(id);if(p.limited)fit='Oversized';const k=id+'|'+fit+'|'+size,ex=cart.find(c=>c.k===k);ex?ex.qty+=qty:cart.push({k,id,fit,size,qty});save();toast(`${p.name} (${fit}, ${size}) added to cart`)}
+function totals(){const sub=cart.reduce((s,c)=>s+priceOf(P(c.id),c.fit)*c.qty,0),disc=coupon?Math.round(sub*.1):0,ship=sub===0||sub>=999?0:79;return{sub,disc,ship,total:sub-disc+ship}}
+let tab='cart';
+function openDrawer(t){tab=t;renderDrawer();$('#drawer').classList.add('open');$('#scrim').classList.add('open')}
+function lineHTML(c){const p=P(c.id);return `<div class="line"><div class="th">${shirt(p)}</div><div><b>${p.name}</b><div class="small mut">${c.fit} · Size ${c.size}</div><div class="qty"><button data-q="-1" data-k="${c.k}" aria-label="Decrease">−</button><span>${c.qty}</span><button data-q="1" data-k="${c.k}" aria-label="Increase">+</button></div></div><div style="text-align:right"><div class="price">${inr(priceOf(p,c.fit)*c.qty)}</div><button class="rm" data-rm="${c.k}">Remove</button></div></div>`}
+function renderDrawer(){
+ $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===tab));
+ const body=$('#dbody'),foot=$('#dfoot');
+ if(tab==='cart'){
+  if(!cart.length){body.innerHTML='<div class="empty">Your cart is empty. The forest is waiting.</div>';foot.innerHTML='<a class="btn" style="width:100%" href="#shop" data-close>Browse designs</a>';return}
+  const t=totals();body.innerHTML=cart.map(lineHTML).join('');
+  foot.innerHTML=`<div class="coupon"><input class="field" id="cpn" placeholder="Coupon code" aria-label="Coupon code" value="${coupon||''}"><button class="btn ghost" id="cpnBtn">Apply</button></div><div class="err" id="cpnMsg">${coupon?'WILD10 applied — 10% off':''}</div><div class="sum"><span>Subtotal</span><span>${inr(t.sub)}</span>${t.disc?`<span>Discount</span><span>−${inr(t.disc)}</span>`:''}<span>Shipping</span><span>${t.ship?inr(t.ship):'Free'}</span><span class="t">Total</span><span class="t">${inr(t.total)}</span></div><button class="btn" style="width:100%;margin-top:14px" id="checkout">Proceed to checkout</button><p class="small mut" style="margin:8px 0 0">Try the sample code WILD10.</p>`;
+ }else if(tab==='wish'){
+  body.innerHTML=wish.length?wish.map(id=>{const p=P(id);return `<div class="line"><div class="th">${shirt(p)}</div><div><b>${p.name}</b><div class="small mut">${p.trait}</div></div><div style="text-align:right"><button class="btn ghost" style="min-height:40px;padding:0 14px" data-pd="${id}">View</button><br><button class="rm" data-unwish="${id}">Remove</button></div></div>`}).join(''):'<div class="empty">Tap the heart on any design to save it here.</div>';foot.innerHTML='';
+ }else{
+  body.innerHTML=orders.length?orders.map(o=>`<div class="order"><div style="display:flex;justify-content:space-between;gap:8px"><b>#${esc(o.id)}</b><span class="price">${inr(o.total)}</span></div><div class="small mut">${esc(o.date)} · ${o.items.map(i=>esc(P(i.id).name+' ×'+i.qty)).join(', ')}</div><div class="small" style="color:var(--acc);margin-top:6px">Status: Confirmed — preparing to ship</div></div>`).join(''):'<div class="empty">No orders yet.</div>';foot.innerHTML='';
+ }
+}
+$('#drawer').addEventListener('click',e=>{
+ const t=e.target;
+ if(t.closest('.tab')){tab=t.closest('.tab').dataset.tab;renderDrawer();return}
+ const q=t.closest('[data-q]');if(q){const c=cart.find(c=>c.k===q.dataset.k);c.qty+=+q.dataset.q;if(c.qty<1)cart=cart.filter(x=>x!==c);save();renderDrawer();return}
+ const rm=t.closest('[data-rm]');if(rm){cart=cart.filter(c=>c.k!==rm.dataset.rm);save();renderDrawer();return}
+ const uw=t.closest('[data-unwish]');if(uw){wish=wish.filter(w=>w!==uw.dataset.unwish);save();renderDrawer();renderGrid();return}
+ if(t.closest('#cpnBtn')){const v=$('#cpn').value.trim().toUpperCase();if(v==='WILD10'){coupon='WILD10';renderDrawer()}else{$('#cpnMsg').textContent='That code isn’t valid.'}return}
+ if(t.closest('#checkout')){renderCheckout();return}
+ if(t.closest('[data-close]')){closeAll()}
+});
+function renderCheckout(){
+ const t=totals();
+ $('#dbody').innerHTML=`<h3 style="margin-bottom:12px">Checkout</h3><form class="form" id="coForm" novalidate>
+  <label>Full name<input class="field" name="name" required autocomplete="name"></label>
+  <div class="two"><label>Phone<input class="field" name="phone" required inputmode="tel" pattern="[0-9]{10}" placeholder="10 digits" autocomplete="tel"></label><label>PIN code<input class="field" name="pin" required inputmode="numeric" pattern="[0-9]{6}" placeholder="6 digits" autocomplete="postal-code"></label></div>
+  <label>Address<input class="field" name="addr" required autocomplete="street-address"></label>
+  <div class="two"><label>City<input class="field" name="city" required autocomplete="address-level2"></label><label>State<input class="field" name="state" required autocomplete="address-level1"></label></div>
+  <b style="margin-top:6px">Payment</b>
+  <div class="pay"><label><input type="radio" name="pay" value="UPI" checked> UPI (GPay, PhonePe, Paytm)</label><label><input type="radio" name="pay" value="Card"> Credit or debit card</label><label><input type="radio" name="pay" value="COD"> Cash on delivery</label></div>
+  <div class="err" id="coErr"></div></form>`;
+ $('#dfoot').innerHTML=`<div class="sum"><span class="t">Total</span><span class="t">${inr(t.total)}</span></div><button class="btn" style="width:100%;margin-top:12px" id="placeOrder">Place order</button><button class="rm" id="backCart" style="width:100%">Back to cart</button><p class="small mut" style="margin:4px 0 0">Demo checkout — connect Razorpay or Cashfree on your live site.</p>`;
+ $('#placeOrder').onclick=()=>{const f=$('#coForm');if(!f.checkValidity()){const bad=f.querySelector(':invalid');$('#coErr').textContent='Please check: '+bad.closest('label').firstChild.textContent.trim();bad.focus();return}
+  const id='AW'+Date.now().toString().slice(-7),nm=f.name.value.trim().split(' ')[0];orders.unshift({id,total:t.total,date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),items:cart.map(c=>({id:c.id,qty:c.qty}))});cart=[];coupon=null;save();
+  $('#dbody').innerHTML='<div class="empty" style="border-style:solid"><h3 style="color:var(--ink)">Welcome to the pack</h3><p id="thx"></p><p>Order <b id="oid"></b> is confirmed.</p></div>';$('#thx').textContent='Thank you, '+nm+'.';$('#oid').textContent='#'+id;
+  $('#dfoot').innerHTML='<button class="btn" style="width:100%" id="seeOrders">View my orders</button>';$('#seeOrders').onclick=()=>{tab='orders';renderDrawer()}};
+ $('#backCart').onclick=renderDrawer;
+}
+
+/* global clicks */
+document.addEventListener('click',e=>{
+ const w=e.target.closest('[data-wish]');if(w){const id=w.dataset.wish;wish=wish.includes(id)?wish.filter(x=>x!==id):[...wish,id];save();$$(`[data-wish="${id}"]`).forEach(b=>b.setAttribute('aria-pressed',wish.includes(id)));toast(wish.includes(id)?'Saved to wishlist':'Removed from wishlist');return}
+ const pd=e.target.closest('[data-pd]');if(pd){e.preventDefault();closeAll();openPD(pd.dataset.pd);return}
+ const op=e.target.closest('[data-open]');if(op){e.preventDefault();openDrawer(op.dataset.open)}
+});
+$('#openCart').onclick=()=>openDrawer('cart');$('#openWish').onclick=()=>openDrawer('wish');$('#openOrders').onclick=()=>openDrawer('orders');
+function closeAll(){$('#drawer').classList.remove('open');$('#modal').classList.remove('open');$('#scrim').classList.remove('open')}
+$('#scrim').onclick=closeAll;$('#closeDrawer').onclick=closeAll;$('#closeModal').onclick=closeAll;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#news').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('You’re on the list. Welcome to the pack.')});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ---------- AI try-on: body-fitted garment ---------- */
+const cv=$('#tcv'),cx=cv.getContext('2d'),video=$('#tvid'),W=cv.width,H=cv.height;
+const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+const G=mk(),M=mk(),S=mk(),g=G.getContext('2d'),m=M.getContext('2d'),sx=S.getContext('2d');
+let mode='idle',tryId='wolf',photo=null,pose=null,poseState='none',poseWait=null,lastRes=null,busy=false,stream=null;
+let cov={dx:0,dy:0,dw:W,dh:H},place={x:W/2,y:H*.36,w:W*.48,a:0},drag=null,fpsN=0,fpsT=performance.now(),fps=0;
+const opt={mask:true,light:true,skel:false};
+const stat=t=>$('#tstat').textContent=t;
+const d2=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y),nrm=v=>{const l=Math.hypot(v.x,v.y)||1;return{x:v.x/l,y:v.y/l}},mid2=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+
+const flat={},prints={};
+const svgImg=(svg,cb)=>{const im=new Image();im.onload=cb;im.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));return im};
+function teeImg(id){return flat[id]||(flat[id]=svgImg(shirt(P(id),{w:400}),()=>{if(mode!=='cam')frame()}))}
+function printImg(id){return prints[id]||(prints[id]=svgImg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-110 -110 220 220" width="440" height="440">${art(P(id))}</svg>`,()=>{if(mode!=='cam')frame()}))}
+PRODUCTS.forEach(p=>{teeImg(p.id);printImg(p.id)});
+
+$('#picks').innerHTML=PRODUCTS.map(p=>`<button class="pick" data-try="${p.id}" aria-pressed="${p.id===tryId}">${shirt(p)}<span>${p.name.replace('The ','')}</span></button>`).join('');
+$('#picks').addEventListener('click',e=>{const b=e.target.closest('[data-try]');if(b)selectTry(b.dataset.try)});
+function selectTry(id){tryId=id;const p=P(id);$$('.pick').forEach(b=>b.setAttribute('aria-pressed',b.dataset.try===id));$('#ncName').textContent=p.name;$('#ncTrait').textContent=p.trait;if(mode!=='cam')frame()}
+function cycle(dir){const i=PRODUCTS.findIndex(p=>p.id===tryId);selectTry(PRODUCTS[(i+dir+PRODUCTS.length)%PRODUCTS.length].id);toast(P(tryId).name+' — '+P(tryId).trait)}
+
+/* load the on-device pose + segmentation model (bundled copy first, CDN second) */
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+function ensurePose(){
+ if(poseWait)return poseWait;
+ poseState='loading';
+ return poseWait=(async()=>{
+  for(const base of ['mp/','https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/']){
+   try{
+    if(!window.Pose)await timeout(loadScript(base+'pose.js'),15000);
+    const blobs={};
+    if(!base.startsWith('http'))for(const n of['pose_solution_packed_assets.data','pose_web.binarypb','pose_landmark_lite.tflite']){const r=await fetch(base+n+'.b64.txt');if(!r.ok)throw new Error('missing '+n);const t=atob((await r.text()).trim()),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);blobs[n]=URL.createObjectURL(new Blob([u]))}
+    const p=new window.Pose({locateFile:f=>blobs[f]||base+f});
+    p.setOptions({modelComplexity:0,smoothLandmarks:true,enableSegmentation:true,smoothSegmentation:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
+    p.onResults(r=>{lastRes=r;fpsN++});
+    await timeout(p.initialize(),30000);
+    pose=p;poseState='ready';return true;
+   }catch(e){console.warn('pose load failed from',base,e)}
+  }
+  poseState='fail';return false;
+ })();
+}
+
+function coverDraw(ctx,src,sw,sh,mir,ox=0,oy=0){const s=Math.max(W/sw,H/sh),dw=sw*s,dh=sh*s;cov={dx:(W-dw)/2,dy:(H-dh)/2,dw,dh};ctx.save();if(mir){ctx.translate(W,0);ctx.scale(-1,1)}ctx.drawImage(src,cov.dx+ox,cov.dy+oy,dw,dh);ctx.restore()}
+function srcDims(s){return[s.videoWidth||s.naturalWidth,s.videoHeight||s.naturalHeight]}
+function mannequin(){const gr=cx.createRadialGradient(W/2,H*.4,40,W/2,H*.5,W*.7);gr.addColorStop(0,'#24402f');gr.addColorStop(1,'#0b150f');cx.fillStyle=gr;cx.fillRect(0,0,W,H);cx.fillStyle='#355441';cx.beginPath();cx.arc(W/2,H*.2,58,0,7);cx.fill();cx.fillRect(W/2-28,H*.26,56,50);cx.beginPath();cx.ellipse(W/2,H*.72,W*.24,H*.42,0,Math.PI,0);cx.fill()}
+
+/* landmarks → screen points, then a body frame */
+function toScreen(lm,mir){return lm.map(p=>{let x=cov.dx+p.x*cov.dw;if(mir)x=W-x;return{x,y:cov.dy+p.y*cov.dh,v:p.visibility??1}})}
+function bodyFrom(L){
+ if(L[11].v<.5||L[12].v<.5)return null;
+ const A=L[11].x<L[12].x,l=A?{s:11,e:13,w:15,h:23}:{s:12,e:14,w:16,h:24},r=A?{s:12,e:14,w:16,h:24}:{s:11,e:13,w:15,h:23};
+ const S1=L[l.s],S2=L[r.s],sw=d2(S1,S2);if(sw<20)return null;
+ const ux=nrm({x:S2.x-S1.x,y:S2.y-S1.y}),dn={x:-ux.y,y:ux.x},mid=mid2(S1,S2);
+ let HM=(L[l.h].v>.5&&L[r.h].v>.5)?mid2(L[l.h],L[r.h]):{x:mid.x+dn.x*sw*1.35,y:mid.y+dn.y*sw*1.35};
+ let tl=d2(mid,HM);if(tl<sw*.7||tl>sw*2.4){tl=sw*1.35;HM={x:mid.x+dn.x*tl,y:mid.y+dn.y*tl}}
+ const dt=nrm({x:HM.x-mid.x,y:HM.y-mid.y});
+ const arm=(sd,sg)=>L[sd.e].v>.5?nrm({x:L[sd.e].x-L[sd.s].x,y:L[sd.e].y-L[sd.s].y}):nrm({x:dt.x+ux.x*sg*.35,y:dt.y+ux.y*sg*.35});
+ return{S1,S2,sw,ux,dt,mid,tl,dL:arm(l,-1),dR:arm(r,1),lw:l.w,rw:r.w};
+}
+
+function poly(c,pts){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.closePath()}
+function shade(hex,f){const n=parseInt(hex.slice(1),16),ch=s=>Math.max(0,Math.min(255,Math.round(((n>>s)&255)*f)));return`rgb(${ch(16)},${ch(8)},${ch(0)})`}
+function drawGarment(B,src,mir){
+ const p=P(tryId),k=$('#tsize').value/100,w=B.sw*k,{ux,dt,mid,tl}=B,rot=$('#trot').value*Math.PI/180;
+ const at=(o,u,d)=>({x:o.x+ux.x*u+dt.x*d,y:o.y+ux.y*u+dt.y*d});
+ const sh1=at(B.S1,-w*.1,-w*.05),sh2=at(B.S2,w*.1,-w*.05),ap1=at(B.S1,-w*.04,w*.45),ap2=at(B.S2,w*.04,w*.45);
+ const n1=at(mid,-w*.17,-w*.13),n2=at(mid,w*.17,-w*.13),nd=at(mid,0,w*.08);
+ const hem=at(mid,0,tl*1.12+w*.06),h1=at(hem,-w*.62,0),h2=at(hem,w*.62,0),hl=at(hem,0,w*.03);
+ const sleeve=(sh,ap,d,sg)=>{const len=w*.36,wd=d2(sh,ap)*.95,c=at(mid2(sh,ap),sg*wd*.25,0),e={x:c.x+d.x*len,y:c.y+d.y*len},pp={x:-d.y*wd/2,y:d.x*wd/2},e1={x:e.x+pp.x,y:e.y+pp.y},e2={x:e.x-pp.x,y:e.y-pp.y};return d2(e1,sh)<d2(e2,sh)?[sh,e1,e2,ap]:[sh,e2,e1,ap]};
+ g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.clearRect(0,0,W,H);
+ if(rot){g.translate(mid.x,mid.y);g.rotate(rot);g.translate(-mid.x,-mid.y)}
+ g.lineJoin='round';g.fillStyle=p.tee;g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=2;
+ const sL=sleeve(sh1,ap1,B.dL,-1),sR=sleeve(sh2,ap2,B.dR,1);
+ for(const s of[sL,sR]){poly(g,s);g.fill();g.stroke();g.beginPath();g.moveTo(s[1].x,s[1].y);g.lineTo(s[2].x,s[2].y);g.lineWidth=w*.03;g.strokeStyle=shade(p.tee,.82);g.stroke();g.lineWidth=2;g.strokeStyle='rgba(0,0,0,.22)'}
+ g.beginPath();g.moveTo(n1.x,n1.y);g.quadraticCurveTo(nd.x,nd.y,n2.x,n2.y);g.lineTo(sh2.x,sh2.y);g.lineTo(ap2.x,ap2.y);g.lineTo(h2.x,h2.y);g.quadraticCurveTo(hl.x,hl.y,h1.x,h1.y);g.lineTo(ap1.x,ap1.y);g.lineTo(sh1.x,sh1.y);g.closePath();g.fill();g.stroke();
+ g.beginPath();g.moveTo(n1.x,n1.y);g.quadraticCurveTo(nd.x,nd.y,n2.x,n2.y);g.lineWidth=w*.045;g.strokeStyle=shade(p.tee,.7);g.stroke();
+ const pi=printImg(tryId);if(pi.complete&&pi.naturalWidth){const c=at(mid,0,tl*.45+w*.06),s=w*.62;g.save();g.translate(c.x,c.y);g.rotate(Math.atan2(ux.y,ux.x));g.globalAlpha=.94;g.drawImage(pi,-s/2,-s/2,s,s);g.restore()}
+ g.setTransform(1,0,0,1,0,0);
+ // keep a copy of the garment silhouette
+ m.globalCompositeOperation='copy';m.drawImage(G,0,0);
+ // form shading: light from the left, folds toward the hem
+ g.globalCompositeOperation='source-atop';
+ let gr=g.createLinearGradient(sh1.x,sh1.y,sh2.x,sh2.y);gr.addColorStop(0,'rgba(255,255,255,.10)');gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.25)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ gr=g.createLinearGradient(mid.x,mid.y,hem.x,hem.y);gr.addColorStop(.6,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.22)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ // pick up the real light and creases from the camera
+ if(opt.light&&src){const[sw0,sh0]=srcDims(src);g.globalCompositeOperation='soft-light';g.globalAlpha=.7;g.filter='grayscale(1) contrast(1.5)';coverDraw(g,src,sw0,sh0,mir);g.filter='none';g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(M,0,0)}
+ // shape to the body outline (dilated a little so loose fabric survives)
+ const mask=lastRes&&lastRes.segmentationMask;
+ if(opt.mask&&mask&&src){const[sw0,sh0]=srcDims(src),d=w*.07;sx.globalCompositeOperation='source-over';sx.clearRect(0,0,W,H);for(const ox of[-d,0,d])for(const oy of[-d,0,d])coverDraw(sx,mask,sw0,sh0,mir,ox,oy);g.globalCompositeOperation='destination-in';g.drawImage(S,0,0)}
+ g.globalCompositeOperation='source-over';
+ cx.save();cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=18;cx.shadowOffsetY=6;cx.drawImage(G,0,0);cx.restore();
+}
+function drawFlat(){const im=teeImg(tryId);if(!im.complete||!im.naturalWidth)return;const k=$('#tsize').value/100,w=place.w*k,h=w*1.1;cx.save();cx.translate(place.x,place.y);cx.rotate(place.a+$('#trot').value*Math.PI/180);cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=24;cx.drawImage(im,-w/2,-h*60/440,w,h);cx.restore()}
+
+const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[24,26],[25,27],[26,28]];
+function skeleton(L){cx.save();cx.strokeStyle='rgba(199,211,138,.85)';cx.lineWidth=3;for(const[a,b]of BONES)if(L[a].v>.5&&L[b].v>.5){cx.beginPath();cx.moveTo(L[a].x,L[a].y);cx.lineTo(L[b].x,L[b].y);cx.stroke()}cx.fillStyle='#e3efa2';L.forEach((p,i)=>{if(p.v>.5&&(i===0||i>10)){cx.beginPath();cx.arc(p.x,p.y,4,0,7);cx.fill()}});cx.restore()}
+
+/* gestures: hold a hand above the shoulder to change design */
+const gest={side:0,t:0,cool:0};
+function gestures(L,B){
+ if(mode!=='cam')return;const now=performance.now();if(now<gest.cool)return;
+ const up=i=>L[i].v>.6&&L[i].y<B.mid.y-B.sw*.3;
+ const r=up(B.rw),l=up(B.lw),side=r&&!l?1:l&&!r?-1:0;
+ if(side!==gest.side){gest.side=side;gest.t=now}
+ if(!side)return;
+ const prog=Math.min(1,(now-gest.t)/700),hand=L[side>0?B.rw:B.lw];
+ cx.save();cx.lineWidth=6;cx.strokeStyle='rgba(0,0,0,.4)';cx.beginPath();cx.arc(hand.x,hand.y,30,0,7);cx.stroke();cx.strokeStyle='#c7d38a';cx.beginPath();cx.arc(hand.x,hand.y,30,-Math.PI/2,-Math.PI/2+prog*Math.PI*2);cx.stroke();cx.restore();
+ if(prog>=1){cycle(side);gest.cool=now+1200;gest.side=0}
+}
+
+/* rough size hint from height + shoulder width */
+let sizeBuf=[],hintSize=null;
+function sizeHint(L,B){
+ const h=+$('#theight').value,out=$('#sizeHint');
+ if(!h||h<120||h>220){out.textContent='';hintSize=null;return}
+ if(![0,27,28].every(i=>L[i].v>.5)){out.textContent='Step back so your whole body, head to ankles, is in frame for a size hint.';return}
+ const px=d2(L[0],mid2(L[27],L[28]))/.89,cm=B.sw/px*h;
+ sizeBuf.push(cm);if(sizeBuf.length>40)sizeBuf.shift();
+ const a=sizeBuf.reduce((s,v)=>s+v,0)/sizeBuf.length;
+ hintSize=a<35?'S':a<38?'M':a<41?'L':a<44?'XL':'XXL';
+ out.textContent=`Size hint: ${hintSize} (shoulders about ${Math.round(a)} cm). This is a rough estimate, so check the size guide too.`;
+}
+
+/* render */
+let tracking=null;
+function frame(){
+ const src=mode==='cam'?video:mode==='photo'?photo:null,mir=mode==='cam';
+ if(src){const[w0,h0]=srcDims(src);if(!w0)return;coverDraw(cx,src,w0,h0,mir)}else mannequin();
+ const L=src&&lastRes&&lastRes.poseLandmarks?toScreen(lastRes.poseLandmarks,mir):null,B=L&&bodyFrom(L);
+ if(B){drawGarment(B,src,mir);if(opt.skel)skeleton(L);gestures(L,B);sizeHint(L,B)}else drawFlat();
+ const on=!!B;if(on!==tracking&&src){tracking=on;if(mode==='cam')stat(on?'Fitted to your body. Move around, and raise a hand to switch designs.':'Step back so both shoulders are in frame.')}
+ const now=performance.now();if(now-fpsT>1000){fps=Math.round(fpsN*1000/(now-fpsT));fpsN=0;fpsT=now}
+ $('#aiChip').textContent=poseState==='ready'&&src?(B?'AI fitted':'AI searching')+(mode==='cam'?` · ${fps} fps`:''):poseState==='loading'?'Loading AI…':'';
+}
+function loop(){
+ if(mode!=='cam')return;
+ if(video.readyState>=2&&poseState==='ready'&&!busy){busy=true;pose.send({image:video}).catch(()=>{}).finally(()=>busy=false)}
+ frame();requestAnimationFrame(loop);
+}
+
+$('#camBtn').onclick=async()=>{
+ if(mode==='cam'){stream&&stream.getTracks().forEach(t=>t.stop());mode='idle';lastRes=null;tracking=null;$('#camBtn span').textContent='Start camera';$('#liveTag').className='live';$('#liveTag span').textContent='Preview';frame();stat('Camera off.');return}
+ stat('Asking for camera permission…');
+ try{
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:960}},audio:false});
+  video.srcObject=stream;await video.play();
+  mode='cam';lastRes=null;tracking=null;$('#camBtn span').textContent='Stop camera';$('#liveTag').className='live on';$('#liveTag span').textContent='Live';
+  stat('Camera on. Loading the AI body model, which takes a few seconds the first time…');loop();
+  const ok=await ensurePose();
+  if(ok){pose.setOptions({smoothLandmarks:true});stat('AI ready. Stand back so your shoulders and hips are in frame.')}else stat('The AI model couldn’t load, so drag the tee into place by hand.');
+ }catch(e){stat('The camera isn’t available here. It needs your permission and a secure HTTPS page. Upload a photo instead: the same AI fits the shirt to it.')}
+};
+$('#tfile').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;if(mode==='cam')$('#camBtn').click();
+ const im=new Image();
+ im.onload=async()=>{
+  photo=im;mode='photo';lastRes=null;tracking=null;$('#liveTag span').textContent='Photo';place={x:W/2,y:H*.34,w:W*.42,a:0};frame();
+  stat('Reading your pose and outline with AI…');
+  const ok=await ensurePose();
+  if(ok){try{pose.setOptions({smoothLandmarks:false,smoothSegmentation:false});pose.reset&&pose.reset();await pose.send({image:im})}catch(err){}}
+  frame();
+  stat(lastRes&&lastRes.poseLandmarks?'Fitted to your body. Switch designs, or fine-tune with the sliders.':ok?'No shoulders found. Try a front-facing photo from the waist up. For now you can drag the tee into place.':'The AI model couldn’t load, so drag the tee onto your body and use the sliders.');
+ };
+ im.src=URL.createObjectURL(f);e.target.value='';
+});
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+cv.addEventListener('pointerdown',e=>{if(tracking)return;const p=pos(e);drag={dx:p.x-place.x,dy:p.y-place.y};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);place.x=p.x-drag.dx;place.y=p.y-drag.dy;if(mode!=='cam')frame()});
+cv.addEventListener('pointerup',()=>drag=null);
+['tsize','trot','theight'].forEach(id=>$('#'+id).addEventListener('input',()=>{sizeBuf=[];if(mode!=='cam')frame()}));
+[['optMask','mask'],['optLight','light'],['optSkel','skel']].forEach(([id,k])=>$('#'+id).addEventListener('change',e=>{opt[k]=e.target.checked;if(mode!=='cam')frame()}));
+$('#snapBtn').onclick=()=>{let url;try{url=cv.toDataURL('image/jpeg',.88)}catch(e){return}const fig=document.createElement('figure');fig.innerHTML=`<img alt="Your look in ${esc(P(tryId).name)}"><figcaption><a download="anwild-${tryId}.jpg">Save image</a></figcaption>`;fig.querySelector('img').src=url;fig.querySelector('a').href=url;$('#looks').prepend(fig);toast('Look captured')};
+$('#tryAdd').onclick=()=>{const sz=hintSize||'M';addToCart(tryId,'Oversized',sz,1);toast(`${P(tryId).name} (Oversized, ${sz}) added to cart`)};
+const render=frame;
+
+save();renderGrid();render();
+}
+</script>
+</body>
+</html>
